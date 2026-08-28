@@ -72,12 +72,24 @@ else
 fi
 
 # --- Topics ------------------------------------------------------------------
+wait_topic_gone() {  # $1=topic $2=seconds — poll instead of guessing a fixed sleep
+    for _ in $(seq 1 "$2"); do
+        "$K/bin/kafka-topics.sh" --list --bootstrap-server "$BROKER" 2>/dev/null | grep -qx "$1" || return 0
+        sleep 1
+    done
+    return 1
+}
+
 if [ "${1:-}" = "--reset" ]; then
     for t in $TOPICS; do
         act "deleting topic $t"
         "$K/bin/kafka-topics.sh" --delete --bootstrap-server "$BROKER" --topic "$t" >/dev/null 2>&1
+        # deletion is asynchronous; recreating before it's done resurrects old data
+        # under the same topic name instead of a clean slate — so verify, don't guess.
+        wait_topic_gone "$t" 30 \
+            && ok "topic '$t' deleted" \
+            || warn "topic '$t' still listed after 30s — recreating anyway, old data may linger"
     done
-    sleep 8   # deletion is asynchronous; re-creating too fast races the controller
 fi
 
 for t in $TOPICS; do

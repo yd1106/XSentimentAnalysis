@@ -9,6 +9,9 @@
 # --- Executed notebook copies produced by run_notebook.sh --------------------
 /runs/
 
+# --- run_all.sh logs -----------------------------------------------------------
+/logs/
+
 # --- Notebook scratch --------------------------------------------------------
 .ipynb_checkpoints/
 notebooks/models/
