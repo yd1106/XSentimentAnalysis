@@ -51,6 +51,9 @@ run and then replays it; after that export exists, the producer needs no Spark a
 
 ## Running it
 
+> Step-by-step setup and run instructions for a machine that already has Java, Spark and
+> Kafka installed: **[RUNNING.md](RUNNING.md)**.
+
 ```bash
 bash setup_vm.sh --check
 ```
