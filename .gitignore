@@ -1,0 +1,26 @@
+# --- Data (large / redistributable from the original source) -----------------
+# Sentiment140 training CSV (~228 MB) and the derived stream split (~47 MB).
+/data/
+/backups/
+
+# --- Spark streaming runtime state -------------------------------------------
+/checkpoints/
+
+# --- Executed notebook copies produced by run_notebook.sh --------------------
+/runs/
+
+# --- Notebook scratch --------------------------------------------------------
+.ipynb_checkpoints/
+notebooks/models/
+
+# --- Broken symlink into the VM image (/home/linuxu/...) ---------------------
+SETUP.md
+
+# --- Local tooling / OS ------------------------------------------------------
+.claude/settings.local.json
+.DS_Store
+__pycache__/
+*.pyc
+spark-warehouse/
+derby.log
+metastore_db/
