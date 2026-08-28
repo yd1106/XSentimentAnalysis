@@ -10,12 +10,14 @@ sentiment split moving in real time.
 ## Pipeline
 
 ```
-Sentiment140 CSV ──> A_model_training ──> models/sentiment_pipeline_model
-                                                    │
-   B_producer ──> [raw-tweets] ──> C_streaming_analytics ──> [classified-tweets]
-                                                                  │
-                                                    ├─> B_monitor (notebook)
-                                                    └─> dashboard.py (browser, SSE)
+Sentiment140 CSV
+  ├─ id%10<=6 ─> A_model_training ─> models/sentiment_pipeline_model
+  │                                            │
+  └─ id%10>=7 ─> B_producer ─> [raw-tweets] ─> C_streaming_analytics
+                                                      │
+                                              [classified-tweets]
+                                                      ├─> B_monitor (notebook)
+                                                      └─> dashboard.py (browser, SSE)
 ```
 
 The model is a five-stage Spark ML `Pipeline`: `Tokenizer` → `StopWordsRemover` →
@@ -44,8 +46,8 @@ The training corpus is **not** in this repo (228 MB). Download
 data/training.1600000.processed.noemoticon.csv
 ```
 
-`notebooks/A_model_training.ipynb` writes the streaming split to `data/stream_split_csv/`,
-which `B_producer` then replays.
+`notebooks/B_producer.ipynb` exports the STREAM split to `data/stream_split_csv/` on its first
+run and then replays it; after that export exists, the producer needs no Spark at all.
 
 ## Running it
 
