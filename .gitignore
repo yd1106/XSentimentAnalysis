@@ -19,8 +19,7 @@ notebooks/models/
 # --- Broken symlink into the VM image (/home/linuxu/...) ---------------------
 SETUP.md
 
-# --- Local tooling / OS ------------------------------------------------------
-.claude/settings.local.json
+# --- Editor / OS -------------------------------------------------------------
 .DS_Store
 __pycache__/
 *.pyc
